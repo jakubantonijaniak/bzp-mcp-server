@@ -60,3 +60,53 @@ flowchart LR
     class RQ,SN,ST tool;
     class Post highlight;
 ```
+
+## What made this non-trivial
+
+The interesting work here wasn't wiring up an HTTP client. It was discovering that the API does
+not behave the way its documentation says it does, and then designing around that so the
+assistant never shows a user something wrong.
+
+**The written spec and the live API disagreed — repeatedly.** Every deviation below was found by
+probing the real service, not by reading the integration guide. The notice endpoint returns a
+bare JSON array with no envelope, sorted *ascending* by publication date. It carries a field the
+documentation never mentions. The CPV field arrives not as a code but as a comma-joined string of
+codes with their Polish labels inline. The contractors list is null rather than empty on contract
+notices, which quietly breaks any consumer that assumes a list. The statistics endpoint returns a
+bare array with no total at all, despite the spec describing one — the total has to be summed
+client-side. And the province filter accepts only TERYT codes: pass the human name of a
+voivodeship and the API answers HTTP 400. Building against the document alone would have produced
+a server that looked correct and failed in production.
+
+**A filter that looked like a prefix match was actually a substring match.** Filtering by CPV
+division "72" also returns notices whose codes merely *contain* those digits — 42113172, for
+instance, which is a completely unrelated category. Nothing in the response signals this, so the
+assistant would confidently present unrelated tenders as matches. The fix is a post-filter that
+enforces true prefix semantics after the fetch, and reports how many results it removed rather
+than silently shrinking the list. In one live test it dropped 65 false positives out of 100
+returned records.
+
+**A Polish-language edge case broke accent handling silently.** Normalising diacritics so that
+user input matches official names is standard practice, and Unicode decomposition handles most of
+it. It does not handle *ł* — the stroked L has no canonical decomposition, so it survives the fold
+untouched. Voivodeships like *małopolskie* and *łódzkie* therefore failed to resolve while every
+other name worked, with no error to point at the cause. It needed an explicit character mapping,
+and it is the kind of bug that only surfaces if you test in the language your users actually
+speak.
+
+**Ascending sort meant the default answer was the most out-of-date one.** Because results come
+back oldest-first, the first page of a wide date window is the *stalest* set of notices in it —
+precisely the opposite of what someone asking for current tenders wants, and a good way to send a
+contractor toward a deadline that passed weeks ago. The answer was two coordinated defaults: a
+deliberately short lookback window, and an "only open" filter that removes notices whose
+submission deadline has already passed while preserving notices that legitimately have no
+deadline. Across a June test window, it correctly removed all 40 expired notices.
+
+**The tool surface is designed, not mirrored.** It would have been faster to expose the two REST
+endpoints one-to-one and let the model figure out the parameters. Instead the server presents
+three task-shaped tools that match how people actually ask, with the required-but-tedious
+parameters given sensible defaults. Results come back as compact projections carrying a deep link
+to the official notice rather than raw notice HTML, which keeps token usage low and puts the
+authoritative source one click away instead of paraphrasing it. Pagination captures its cursor
+from the last *unfiltered* record, so the post-filters above can never cause a page to skip
+records — a subtle failure mode that would have shown up as silently missing tenders.
