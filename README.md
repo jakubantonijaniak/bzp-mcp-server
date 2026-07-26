@@ -2,10 +2,6 @@
 
 **Ask an AI assistant about Polish public tenders in plain language, and get real, linked answers.**
 
-![Demo](docs/assets/demo.gif)
-
-> **Try it:** `<LIVE_DEMO_URL>` — *(placeholder: add your hosted endpoint or add-to-Claude link here)*
-
 ---
 
 ## The problem
@@ -19,6 +15,21 @@ clicking through a search portal instead of asking a question.
 This project closes that gap. It connects an MCP-capable assistant to the bulletin so a plain
 Polish sentence — *"pokaż mi przetargi dla firmy budowlanej w Warszawie"* — comes back as a
 short, ranked list of live tenders, each with a deep link straight to the official notice.
+
+## Demo
+
+> **Hosted instance coming soon.** A public endpoint you'll be able to connect to
+> Claude or ChatGPT and query in natural language is on the way. Until then, the
+> walkthrough below and the [architecture overview](docs/ARCHITECTURE.md) show how
+> it works end to end.
+
+Ask, in plain Polish:
+
+> *"pokaż mi przetargi dla firmy budowlanej w Warszawie"*
+
+The server interprets the request, queries the BZP notice API, filters out expired
+tenders, and returns a ranked list — each with a deep link to the full notice on the
+e-Zamówienia portal.
 
 ## Architecture
 
@@ -121,20 +132,21 @@ records — a subtle failure mode that would have shown up as silently missing t
   into messages the model can act on
 - **Tested against recorded API behaviour**, including the deviations described above
 
-## Connecting a client
+## Connecting (once hosted)
 
-Point any MCP-capable client at the server. For a hosted instance:
+Add it as a remote connector in Claude or ChatGPT, pointing at your deployed URL:
 
 ```json
 {
   "mcpServers": {
     "bzp": {
-      "type": "http",
-      "url": "https://<YOUR_HOST>/mcp"
+      "url": "https://your-server.example.com/mcp"
     }
   }
 }
 ```
+
+Replace `your-server.example.com` with your host after deploying.
 
 ## Roadmap
 

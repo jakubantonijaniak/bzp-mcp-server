@@ -2,8 +2,18 @@
 
 ## demo.gif
 
-`demo.gif` is currently a **placeholder**. Replace it with your screencast — keep the same
-filename and the README hero image will pick it up with no edits.
+`demo.gif` is currently a **placeholder** and is deliberately **not embedded in the README** —
+an unfinished visual at the top of a portfolio piece reads worse than none, so the mermaid
+architecture diagram leads instead.
+
+When your screencast is ready, drop it here under the same filename and add the hero embed
+back as a one-line follow-up commit — directly under the tagline in `README.md`:
+
+```markdown
+![Demo](docs/assets/demo.gif)
+```
+
+A single sharp screenshot works too, if a GIF is more effort than it's worth right now.
 
 ### What to record
 
