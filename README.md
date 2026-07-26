@@ -18,12 +18,14 @@ short, ranked list of live tenders, each with a deep link straight to the offici
 
 ## Demo
 
-> **Hosted instance coming soon.** A public endpoint you'll be able to connect to
-> Claude or ChatGPT and query in natural language is on the way. Until then, the
-> walkthrough below and the [architecture overview](docs/ARCHITECTURE.md) show how
-> it works end to end.
+https://github.com/user-attachments/assets/de17ac97-3081-4c2f-bcf0-07d8c70eb954
 
-Ask, in plain Polish:
+> **Hosted instance coming soon.** A public endpoint you'll be able to connect to
+> Claude or ChatGPT and query in natural language is on the way. The recording above
+> shows it running end to end; the [architecture overview](docs/ARCHITECTURE.md)
+> covers how it works underneath.
+
+Ask, in plain Polish — for example:
 
 > *"pokaż mi przetargi dla firmy budowlanej w Warszawie"*
 

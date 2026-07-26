@@ -1,44 +1,32 @@
 # Assets
 
-## demo.gif
+## Demo video
 
-`demo.gif` is currently a **placeholder** and is deliberately **not embedded in the README** —
-an unfinished visual at the top of a portfolio piece reads worse than none, so the mermaid
-architecture diagram leads instead.
-
-When your screencast is ready, drop it here under the same filename and add the hero embed
-back as a one-line follow-up commit — directly under the tagline in `README.md`:
+The demo is **not stored in this repository**. It lives on GitHub's attachment CDN and is
+embedded in the README as a bare URL, which GitHub renders as an inline video player:
 
 ```markdown
-![Demo](docs/assets/demo.gif)
+https://github.com/user-attachments/assets/<asset-id>
 ```
 
-A single sharp screenshot works too, if a GIF is more effort than it's worth right now.
+That keeps a multi-megabyte binary out of the git history while still playing without leaving
+the page.
 
-### What to record
+### Replacing or adding a recording
 
-The natural-language flow, answered inside the client:
+1. Open a new issue in this repository (do not submit it)
+2. Drag the video file into the comment box and wait for the upload to finish
+3. Copy the `https://github.com/user-attachments/assets/...` URL it inserts
+4. Close the tab without submitting — the asset URL stays valid
+5. Paste the URL on its own line in `README.md`
 
-1. Type the question in Polish: *"pokaż mi przetargi dla firmy budowlanej w Warszawie"*
-2. Let the tool calls be visible — resolving the industry to a CPV code, then the search
-3. End on the answer: a few tender titles with their deep links
+### Encoding that uploads reliably
 
-Keep it under ~20 seconds. A reviewer decides in the first few.
+Large, high-resolution screen recordings often fail to upload. Downscaling to 1080p-wide with
+`faststart` enabled cut the original 27 MB / 3840×2752 capture to under 4 MB with no visible
+loss of text sharpness — worth doing before the upload rather than after a failure.
 
-### Recording tips
+### Before recording
 
-- Record at 1200×630 or another 16:9-ish ratio so it matches the placeholder framing
-- Zoom the client's text up a little — GIFs get downscaled in the README column
-- Trim dead air at the start; open on the question already being typed
-- Keep the file under ~5 MB or GitHub will be slow to load it; reduce the frame rate to
-  10–12 fps and drop the colour depth before you shorten the content
-
-### Suggested tools
-
-- **macOS** — [Kap](https://getkap.co) or QuickTime + [Gifski](https://gif.ski)
-- **Cross-platform** — [Peek](https://github.com/phw/peek) (Linux), [ScreenToGif](https://www.screentogif.com) (Windows)
-
-### Before you commit
-
-Check that no private information is in frame — local file paths, tokens, other browser tabs,
+Check that nothing private is in frame — local file paths, tokens, other browser tabs,
 notifications, or internal hostnames.
