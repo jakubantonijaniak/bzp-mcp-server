@@ -1,0 +1,37 @@
+# --- Safety net: this is a documentation-only repository ------------------
+# No implementation source belongs here. These rules exist so private code
+# cannot be committed by accident.
+*.py
+*.pyi
+*.ipynb
+src/
+tests/
+pyproject.toml
+uv.lock
+requirements*.txt
+
+# Environment / secrets
+.env
+.env.*
+*.pem
+*.key
+secrets.*
+
+# Python runtime junk
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# Editors
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
