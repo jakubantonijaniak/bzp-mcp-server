@@ -41,7 +41,7 @@ flowchart LR
         Claude["Claude / ChatGPT<br/>(MCP host)"]
     end
 
-    subgraph Server["BZP MCP Server — FastMCP v3<br/>stdio + streamable HTTP"]
+    subgraph Server["BZP MCP Server — FastMCP v3 · stdio + streamable HTTP"]
         direction TB
         RQ["resolve_query<br/>plain-language request<br/>to structured filters"]
         SN["search_notices<br/>curated filters, pagination"]
@@ -49,7 +49,7 @@ flowchart LR
         Post["Result shaping<br/>- remove expired tenders (only_open)<br/>- compact projection<br/>- deep links to full notices"]
     end
 
-    subgraph API["BZP / e-Zamówienia REST API<br/>free, public, unauthenticated"]
+    subgraph API["BZP / e-Zamówienia REST API · free, public, unauthenticated"]
         N["GET /notice"]
         S["GET /notice/stats"]
     end
