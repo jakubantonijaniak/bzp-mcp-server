@@ -110,3 +110,40 @@ to the official notice rather than raw notice HTML, which keeps token usage low 
 authoritative source one click away instead of paraphrasing it. Pagination captures its cursor
 from the last *unfiltered* record, so the post-filters above can never cause a page to skip
 records — a subtle failure mode that would have shown up as silently missing tenders.
+
+## Tech highlights
+
+- **Python** with **FastMCP v3**
+- **Two transports** — stdio for local desktop clients, streamable HTTP for hosting
+- **Curated tool design** — task-shaped tools with defaults, not a 1:1 endpoint mirror
+- **Token-cheap responses** — compact projections and deep links instead of raw HTML payloads
+- **Resilient upstream client** — retry with backoff, and upstream validation errors translated
+  into messages the model can act on
+- **Tested against recorded API behaviour**, including the deviations described above
+
+## Connecting a client
+
+Point any MCP-capable client at the server. For a hosted instance:
+
+```json
+{
+  "mcpServers": {
+    "bzp": {
+      "type": "http",
+      "url": "https://<YOUR_HOST>/mcp"
+    }
+  }
+}
+```
+
+## Roadmap
+
+- **Hosted instance** — a public endpoint so no local install is needed
+- **Tender alerts** — subscribe to a query and get notified when new matching notices publish
+- **Richer enrichment** — full CPV vocabulary beyond division level, and human-readable labels
+  for the remaining dictionary codes
+
+---
+
+Full source is private — happy to walk through the implementation on request.
+[janiak.dev](https://janiak.dev)
